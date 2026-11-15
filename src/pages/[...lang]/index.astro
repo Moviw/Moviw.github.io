@@ -60,30 +60,28 @@ const groups = [
     </ol>
   </Section>
 
-  <div id="experience" class="scroll-mt-8">
-    {
-      groups.map((g) => (
-        <Section title={g.title}>
-          <ol class="space-y-4">
-            {g.items.map((e, i) => (
-              <li
-                class="reveal rounded-xl border border-[var(--line)] bg-[var(--card)] p-5 backdrop-blur transition-[border-color,transform] duration-700 ease-[var(--ease-site)] hover:-translate-y-0.5 hover:border-[var(--accent)]"
-                style={`--i:${i}`}
-              >
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 class="font-medium">{e.title}</h3>
-                  <time class="font-mono text-xs text-[var(--muted)]">{e.when}</time>
-                </div>
-                <p class="prose-body mt-0.5 text-sm text-[var(--muted)]">
-                  {e.orgUrl ? <a href={url(e.orgUrl)} target="_blank" rel="noopener">{e.org}</a> : e.org}
-                  {e.where && <span> · {e.where}</span>}
-                </p>
-                {e.detail && <p class="prose-body mt-3 text-sm leading-relaxed" set:html={e.detail} />}
-              </li>
-            ))}
-          </ol>
-        </Section>
-      ))
-    }
-  </div>
+  {
+    groups.map((g) => (
+      <Section title={g.title}>
+        <ol class="space-y-4">
+          {g.items.map((e, i) => (
+            <li
+              class="reveal rounded-xl border border-[var(--line)] bg-[var(--card)] p-5 backdrop-blur transition-[border-color,transform] duration-700 ease-[var(--ease-site)] hover:-translate-y-0.5 hover:border-[var(--accent)]"
+              style={`--i:${i}`}
+            >
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="font-medium">{e.title}</h3>
+                <time class="font-mono text-xs text-[var(--muted)]">{e.when}</time>
+              </div>
+              <p class="prose-body mt-0.5 text-sm text-[var(--muted)]">
+                {e.orgUrl ? <a href={url(e.orgUrl)} target="_blank" rel="noopener">{e.org}</a> : e.org}
+                {e.where && <span> · {e.where}</span>}
+              </p>
+              {e.detail && <p class="prose-body mt-3 text-sm leading-relaxed" set:html={e.detail} />}
+            </li>
+          ))}
+        </ol>
+      </Section>
+    ))
+  }
 </Base>
