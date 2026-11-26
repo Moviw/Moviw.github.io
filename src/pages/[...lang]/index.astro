@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Section from "../../components/Section.astro";
-import { ui, url, langPaths, type Lang } from "../../i18n/ui";
+import { ui, site, url, langPaths, type Lang } from "../../i18n/ui";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -45,6 +45,36 @@ const groups = [
       }
     </ul>
   </Section>
+
+  {
+    site.publications?.length > 0 && (
+      <Section title={t.pubsTitle}>
+        <ol class="space-y-6">
+          {site.publications.map((p, i) => (
+            <li class="reveal" style={`--i:${i}`}>
+              <h3 class="font-medium leading-snug">{p.title}</h3>
+              <p class="mt-1 text-sm text-[var(--muted)]" set:html={p.authors.replace(site.name, `<strong class="text-[var(--fg)]">${site.name}</strong>`)} />
+              <p class="mt-0.5 font-mono text-xs text-[var(--accent)]">{p.venue}</p>
+              {p.links && (
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  {Object.entries<string>(p.links).map(([label, href]) => (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener"
+                      class="rounded-md border border-[var(--line)] px-2.5 py-0.5 font-mono text-xs text-[var(--muted)] transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </Section>
+    )
+  }
 
   <Section title={t.newsTitle}>
     <ol class="relative space-y-5 border-l border-[var(--line)] pl-6">

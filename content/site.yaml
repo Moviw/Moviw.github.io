@@ -22,3 +22,26 @@ socials:
   - name: LinkedIn
     url: https://www.linkedin.com/in/zimo-xu/
     icon: ri:linkedin-box-fill
+
+# 首页"论文"区，从上往下按这里的顺序显示。
+# authors 里你的名字（上面的 name）会自动加粗。
+# links 下面每一行变成一个按钮，按钮文字就是冒号前面的词，想加几个加几个。
+# 项目页的地址规则：仓库名叫 XXX，开启 Pages 后网址就是 https://moviw.github.io/XXX/
+# 行首的 # 是注释，不会显示。仓库公开后，把对应行前面的 # 删掉就上线了。
+publications:
+  - title: "CapLite: Prompt-Injection Defense for Small Language Model Agents without Model-Written Security Artifacts"
+    authors: Zimo Xu, Wenzhuo Liu, Hideki Nakayama
+    venue: arXiv 2026 · Under review
+    links:
+      Paper: https://arxiv.org/abs/2611.17115
+      # Code: https://github.com/Moviw/CapLite
+      # Project: https://moviw.github.io/CapLite-homepage/
+
+  # ARMA：CVPR 2027 结果出来（2027-02-25）、公司同意之后，把下面整段的 # 删掉，补上作者和链接。
+  # - title: "ARMA: Answer-Refined Mask Aggregation"
+  #   authors: Zimo Xu, ...
+  #   venue: CVPR 2027
+  #   links:
+  #     Paper: https://arxiv.org/abs/xxxx.xxxxx
+  #     Code: https://github.com/公司组织名/仓库名
+  #     Project: https://moviw.github.io/ARMA-homepage/
