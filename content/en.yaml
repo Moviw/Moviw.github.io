@@ -6,7 +6,6 @@ meta:
   description: Zimo Xu (Movi) — M.S. student at The University of Tokyo working on multimodal and mixture-of-experts models.
 nav:
   home: Home
-  blog: Blog
   about: About
 home:
   name: Zimo Xu
@@ -56,13 +55,6 @@ exp:
       title: Undergraduate
       org: Beijing University of Technology
       detail: Faculty of Information Technology.
-blog:
-  title: Blog
-  intro: Notes on research, tools, and life in Tokyo.
-  empty: Nothing here yet. The first post is on its way.
-  all: All
-  fallback: This post isn't available in English yet. Showing the {lang} original.
-  back: ← All posts
 about:
   title: About
   intro:

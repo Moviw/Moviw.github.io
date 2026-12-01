@@ -32,6 +32,3 @@ const linkify = (x: unknown): any =>
         : x;
 
 export const ui: Record<Lang, any> = { en: linkify(parse(enRaw)), zh: linkify(parse(zhRaw)) };
-
-/** "English", "中文", ... — the name of `lang` written in `inLang`. */
-export const langName = (lang: Lang, inLang: Lang) => new Intl.DisplayNames([inLang], { type: "language" }).of(lang)!;

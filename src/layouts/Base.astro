@@ -18,7 +18,6 @@ const base = Astro.url.pathname.replace(/^\/zh(?=\/|$)/, "") || "/";
 const pageTitle = title ? `${title} · ${site.name}` : site.homeTitle;
 const nav = [
   { path: "/", label: t.nav.home },
-  { path: "/blog/", label: t.nav.blog },
   { path: "/about/", label: t.nav.about },
 ];
 const isActive = (p: string) => (p === "/" ? base === "/" : base.startsWith(p));

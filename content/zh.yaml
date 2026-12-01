@@ -4,7 +4,6 @@ meta:
   description: 许子墨（Movi），东京大学硕士生，研究多模态学习与混合专家（MoE）模型。
 nav:
   home: 首页
-  blog: 博客
   about: 关于
 home:
   name: 许子墨
@@ -54,13 +53,6 @@ exp:
       title: 本科
       org: 北京工业大学
       detail: 信息学部。
-blog:
-  title: 博客
-  intro: 关于研究、工具和东京生活的一些记录。
-  empty: 这里还什么都没有，第一篇在路上了。
-  all: 全部
-  fallback: 这篇文章还没有中文版，下面显示的是{lang}原文。
-  back: ← 所有文章
 about:
   title: 关于
   intro:
