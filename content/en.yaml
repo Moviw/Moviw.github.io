@@ -6,6 +6,7 @@ meta:
   description: Zimo Xu (Movi) — M.S. student at The University of Tokyo working on multimodal and mixture-of-experts models.
 nav:
   home: Home
+  publications: Publications
   about: About
 home:
   name: Zimo Xu
@@ -22,7 +23,6 @@ home:
     - Spatial Understanding
     - Reinforcement learning
     - Agent systems
-  pubsTitle: Publications
   newsTitle: News
   news:
     - date: "2026.08"
@@ -56,6 +56,12 @@ exp:
       title: Undergraduate
       org: Beijing University of Technology
       detail: Faculty of Information Technology.
+publications:
+  caplite:
+    figureAlt: Diagram showing separate paths for the user’s instructions and untrusted tool outputs, with a mediator checking tool actions.
+  arma:
+    figureAlt: A dishwasher size example and a chart comparing ARMA and Ground3D-LMM across three scene scales.
+
 about:
   title: About
   intro:

@@ -1,0 +1,43 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  links: Record<string, string>;
+  compact?: boolean;
+}
+
+const { links, compact = false } = Astro.props;
+const publicationIcons: Record<string, string> = {
+  Paper: "ri:file-pdf-2-line",
+  Code: "ri:github-fill",
+  Project: "ri:global-line",
+};
+---
+
+<div class:list={["flex flex-wrap gap-2", compact ? "mt-2.5" : "mt-4"]}>
+  {
+    Object.entries(links).map(([label, href]) => {
+      const isArxiv = href.startsWith("https://arxiv.org/");
+      const icon = isArxiv ? "academicons:arxiv" : publicationIcons[label] ?? "ri:external-link-line";
+
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener"
+          class:list={[
+            "inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] px-2.5 font-mono text-xs text-[var(--muted)] transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]",
+            compact ? "py-0.5" : "py-1.5",
+          ]}
+        >
+          {href.startsWith("https://huggingface.co/") ? (
+            <span class="shrink-0 text-sm leading-none" aria-hidden="true">🤗</span>
+          ) : (
+            <Icon name={icon} class="size-3.5 shrink-0" aria-hidden="true" />
+          )}
+          {isArxiv && !compact ? "arXiv" : label}
+        </a>
+      );
+    })
+  }
+</div>

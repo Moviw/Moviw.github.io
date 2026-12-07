@@ -14,8 +14,40 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: withastro/action@v4
+      - name: Check out the personal site
+        uses: actions/checkout@v4
+        with:
+          path: site
+          persist-credentials: false
+      - name: Check out the private CapLite homepage
+        uses: actions/checkout@v4
+        with:
+          repository: Moviw/Caplite-project-homepage
+          ref: main
+          path: caplite
+          ssh-key: ${{ secrets.CAPLITE_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Build the personal site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+      - name: Build the CapLite homepage
+        working-directory: caplite
+        run: |
+          npm ci
+          npm run build -- --base /Caplite-project-homepage/
+      - name: Bundle the CapLite homepage with the personal site
+        run: |
+          test -f caplite/dist/index.html
+          test ! -e site/dist/Caplite-project-homepage
+          cp -R caplite/dist site/dist/Caplite-project-homepage
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

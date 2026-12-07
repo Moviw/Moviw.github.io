@@ -1,0 +1,54 @@
+---
+import PublicationLinks from "../components/PublicationLinks.astro";
+import Base from "../layouts/Base.astro";
+import { ui, site, publications } from "../lib/content";
+
+const title = ui.nav.publications;
+---
+
+<Base title={title}>
+  <h1 class="reveal text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+
+  <ol class="mt-8 space-y-4">
+    {
+      publications.map((p) => {
+        const copy = ui.publications?.[p.id];
+        const figure = p.figure;
+
+        return (
+          <li
+            id={p.id}
+            class="scroll-mt-6 rounded-xl border border-[var(--line)] bg-[var(--card)] p-5 backdrop-blur sm:p-6"
+          >
+            <h2 class="text-lg font-semibold leading-snug sm:text-xl">{p.title}</h2>
+            <p
+              class="mt-2 text-sm text-[var(--muted)]"
+              set:html={p.authors.replace(site.name, `<strong class="text-[var(--fg)]">${site.name}</strong>`)}
+            />
+            {p.links && <PublicationLinks links={p.links} />}
+            {figure && (
+              <figure class="mt-5">
+                <a
+                  href={figure.src}
+                  target="_blank"
+                  rel="noopener"
+                  class="block overflow-hidden rounded-lg border border-[var(--line)] bg-white p-3 transition-colors hover:border-[var(--accent)]"
+                >
+                  <img
+                    src={figure.src}
+                    width={figure.width}
+                    height={figure.height}
+                    alt={copy?.figureAlt ?? p.title}
+                    loading="lazy"
+                    decoding="async"
+                    class="block h-auto w-full"
+                  />
+                </a>
+              </figure>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</Base>

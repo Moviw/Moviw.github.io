@@ -3,20 +3,18 @@
 import { parse } from "yaml";
 import siteRaw from "../../content/site.yaml?raw";
 import enRaw from "../../content/en.yaml?raw";
-import zhRaw from "../../content/zh.yaml?raw";
-
-export const langs = ["en", "zh"] as const;
-export type Lang = (typeof langs)[number];
-export const defaultLang: Lang = "en";
-
-/** English pages live at the root, Chinese ones under /zh. */
-export const href = (lang: Lang, path = "/") => (lang === defaultLang ? "" : `/${lang}`) + path;
-
-/** getStaticPaths entries for the `[...lang]` rest param. */
-export const langPaths = () =>
-  langs.map((lang) => ({ params: { lang: lang === defaultLang ? undefined : lang }, props: { lang } }));
 
 export const site = parse(siteRaw);
+
+interface Publication {
+  id: string;
+  title: string;
+  authors: string;
+  links?: Record<string, string>;
+  figure?: { src: string; width: number; height: number };
+}
+
+export const publications: Publication[] = site.publications ?? [];
 
 /** A link target is either a key of site.links or a full URL. */
 export const url = (key = "") => site.links[key] ?? key;
@@ -31,4 +29,4 @@ const linkify = (x: unknown): any =>
         ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, linkify(v)]))
         : x;
 
-export const ui: Record<Lang, any> = { en: linkify(parse(enRaw)), zh: linkify(parse(zhRaw)) };
+export const ui = linkify(parse(enRaw));

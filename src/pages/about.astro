@@ -1,14 +1,12 @@
 ---
-import Base from "../../layouts/Base.astro";
-import Section from "../../components/Section.astro";
-import { ui, langPaths, type Lang } from "../../i18n/ui";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import { ui } from "../lib/content";
 
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props as { lang: Lang };
-const t = ui[lang].about;
+const t = ui.about;
 ---
 
-<Base lang={lang} title={t.title}>
+<Base title={t.title}>
   <h1 class="reveal text-3xl font-semibold tracking-tight">{t.title}</h1>
   <div class="reveal mt-8 space-y-4 leading-relaxed" style="--i:1">
     {t.intro.map((p) => <p>{p}</p>)}

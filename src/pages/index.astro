@@ -1,19 +1,18 @@
 ---
-import Base from "../../layouts/Base.astro";
-import Section from "../../components/Section.astro";
-import { ui, site, url, langPaths, type Lang } from "../../i18n/ui";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import PublicationLinks from "../components/PublicationLinks.astro";
+import { ui, site, publications, url } from "../lib/content";
 
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props as { lang: Lang };
-const t = ui[lang].home;
-const exp = ui[lang].exp;
+const t = ui.home;
+const exp = ui.exp;
 const groups = [
   { title: exp.workTitle, items: exp.work },
   { title: exp.eduTitle, items: exp.edu },
 ];
 ---
 
-<Base lang={lang}>
+<Base>
   <h1 class="sr-only">{t.name}</h1>
   <section class="reveal prose-body space-y-4 leading-relaxed">
     {t.bio.map((p) => <p set:html={p} />)}
@@ -47,28 +46,14 @@ const groups = [
   </Section>
 
   {
-    site.publications?.length > 0 && (
-      <Section title={t.pubsTitle}>
+    publications.length > 0 && (
+      <Section title={ui.nav.publications}>
         <ol class="space-y-6">
-          {site.publications.map((p, i) => (
+          {publications.map((p, i) => (
             <li class="reveal" style={`--i:${i}`}>
               <h3 class="font-medium leading-snug">{p.title}</h3>
               <p class="mt-1 text-sm text-[var(--muted)]" set:html={p.authors.replace(site.name, `<strong class="text-[var(--fg)]">${site.name}</strong>`)} />
-              <p class="mt-0.5 font-mono text-xs text-[var(--accent)]">{p.venue}</p>
-              {p.links && (
-                <div class="mt-2.5 flex flex-wrap gap-2">
-                  {Object.entries<string>(p.links).map(([label, href]) => (
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener"
-                      class="rounded-md border border-[var(--line)] px-2.5 py-0.5 font-mono text-xs text-[var(--muted)] transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                    >
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              )}
+              {p.links && <PublicationLinks links={p.links} compact />}
             </li>
           ))}
         </ol>
