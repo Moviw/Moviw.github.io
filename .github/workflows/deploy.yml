@@ -3,13 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17,47 * * * *"
   workflow_dispatch:
-
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -19,72 +13,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      publish: ${{ steps.revision.outputs.publish }}
     steps:
-      - name: Check out the personal site
-        uses: actions/checkout@v4
-        with:
-          path: site
-          persist-credentials: false
-      - name: Check out the private CapLite homepage
-        uses: actions/checkout@v4
-        with:
-          repository: Moviw/Caplite-project-homepage
-          ref: main
-          path: caplite
-          ssh-key: ${{ secrets.CAPLITE_DEPLOY_KEY }}
-          persist-credentials: false
-      - name: Check for a new site or CapLite revision
-        id: revision
-        run: |
-          site_sha="$(git -C site rev-parse HEAD)"
-          caplite_sha="$(git -C caplite rev-parse HEAD)"
-          revision="$(printf '%s\n' "$site_sha" "$caplite_sha" | sha256sum | cut -d ' ' -f 1)"
-          echo "digest=$revision" >> "$GITHUB_OUTPUT"
-
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
-            deployed="$(curl -fsS --max-time 15 "https://moviw.github.io/Caplite-project-homepage/build-id.txt?run=$GITHUB_RUN_ID" || true)"
-            if [[ "$deployed" == "$revision" ]]; then
-              echo "This revision is already deployed."
-              echo "publish=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          fi
-
-          echo "publish=true" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@v4
-        if: steps.revision.outputs.publish == 'true'
-        with:
-          node-version: "24"
-      - name: Build the personal site
-        if: steps.revision.outputs.publish == 'true'
-        working-directory: site
-        run: |
-          npm ci
-          npm run build
-      - name: Build the CapLite homepage
-        if: steps.revision.outputs.publish == 'true'
-        working-directory: caplite
-        run: |
-          npm ci
-          npm run build -- --base /Caplite-project-homepage/
-      - name: Bundle the CapLite homepage with the personal site
-        if: steps.revision.outputs.publish == 'true'
-        env:
-          BUILD_ID: ${{ steps.revision.outputs.digest }}
-        run: |
-          test -f caplite/dist/index.html
-          test ! -e site/dist/Caplite-project-homepage
-          cp -R caplite/dist site/dist/Caplite-project-homepage
-          printf '%s\n' "$BUILD_ID" > site/dist/Caplite-project-homepage/build-id.txt
-      - uses: actions/upload-pages-artifact@v4
-        if: steps.revision.outputs.publish == 'true'
-        with:
-          path: site/dist
+      - uses: actions/checkout@v4
+      - uses: withastro/action@v4
   deploy:
     needs: build
-    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
