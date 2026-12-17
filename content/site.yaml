@@ -49,6 +49,7 @@ publications:
     title: "Measure, Don't Memorize: Scale-Equivariant Metric Grounding for 3D Large Language Models"
     authors: Zimo Xu, Xiuxi Pan
     links:
+      Paper: https://arxiv.org/abs/2612.26381
       # 下面三个还没公开，公开后删掉行首的 #
       # Code: https://github.com/pixelx-jp/measure-dont-memorize
       # Dataset: https://huggingface.co/datasets/YodoLabs/Caliper-3D
