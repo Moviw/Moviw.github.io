@@ -21,10 +21,12 @@ const title = ui.nav.publications;
             class="scroll-mt-6 rounded-xl border border-[var(--line)] bg-[var(--card)] p-5 backdrop-blur sm:p-6"
           >
             <h2 class="text-lg font-semibold leading-snug sm:text-xl">{p.title}</h2>
-            <p
-              class="mt-2 text-sm text-[var(--muted)]"
-              set:html={p.authors.replace(site.name, `<strong class="text-[var(--fg)]">${site.name}</strong>`)}
-            />
+            {p.authors && (
+              <p
+                class="mt-2 text-sm text-[var(--muted)]"
+                set:html={p.authors.replace(site.name, `<strong class="text-[var(--fg)]">${site.name}</strong>`)}
+              />
+            )}
             {p.links && <PublicationLinks links={p.links} />}
             {figure && (
               <figure class="mt-5">

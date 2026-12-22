@@ -29,6 +29,19 @@ socials:
 # 项目页的地址规则：仓库名叫 XXX，开启 Pages 后网址就是 https://moviw.github.io/XXX/
 # 行首的 # 是注释，不会显示。仓库公开后，把对应行前面的 # 删掉就上线了。
 publications:
+  - id: vise
+    figure:
+      src: /images/publications/vise-figure-1.png
+      width: 3792
+      height: 1417
+    title: "ViSE: Width Is the Missing Axis of Visual Token Compression"
+    # 作者、arXiv、代码和项目主页暂不公开；公开后补上 authors，并删掉下面链接行首的 #
+    # authors: Zimo Xu, Wenzhuo Liu, Hideki Nakayama
+    # links:
+    #   Paper: https://arxiv.org/abs/TODO
+    #   Code: https://github.com/Moviw/ViSE
+    #   Project: /ViSE-project-homepage/
+
   - id: caplite
     figure:
       src: /images/publications/caplite-architecture.png

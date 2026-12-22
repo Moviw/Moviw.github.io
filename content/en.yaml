@@ -57,6 +57,8 @@ exp:
       org: Beijing University of Technology
       detail: Faculty of Information Technology.
 publications:
+  vise:
+    figureAlt: Diagram of ViSE giving each visual token full width, narrow width or removal under one budget, with a radar chart and bar chart comparing ViSE with token pruning on Qwen2.5-VL-3B.
   caplite:
     figureAlt: Diagram showing separate paths for the user’s instructions and untrusted tool outputs, with a mediator checking tool actions.
   arma:

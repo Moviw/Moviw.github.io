@@ -52,7 +52,7 @@ const groups = [
           {publications.map((p, i) => (
             <li class="reveal" style={`--i:${i}`}>
               <h3 class="font-medium leading-snug">{p.title}</h3>
-              <p class="mt-1 text-sm text-[var(--muted)]" set:html={p.authors.replace(site.name, `<strong class="text-[var(--fg)]">${site.name}</strong>`)} />
+              {p.authors && <p class="mt-1 text-sm text-[var(--muted)]" set:html={p.authors.replace(site.name, `<strong class="text-[var(--fg)]">${site.name}</strong>`)} />}
               {p.links && <PublicationLinks links={p.links} compact />}
             </li>
           ))}

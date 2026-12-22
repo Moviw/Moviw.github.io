@@ -9,7 +9,7 @@ export const site = parse(siteRaw);
 interface Publication {
   id: string;
   title: string;
-  authors: string;
+  authors?: string;
   links?: Record<string, string>;
   figure?: { src: string; width: number; height: number };
 }
