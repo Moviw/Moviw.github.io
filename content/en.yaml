@@ -34,11 +34,13 @@ home:
     - date: "2024.07"
       text: Graduated from the Faculty of Information Technology, Beijing University of Technology.
 exp:
+  # logo：public/images/orgs/ 下的方形图标，可选
   workTitle: Career
   work:
     - when: 2026.08 – 2026.11
       title: Research Scientist Intern
       org: Yodo Labs
+      logo: /images/orgs/yodo.png
       orgUrl: yodo
       where: Tokyo (remote)
       detail: 3D multimodal LLMs and grounded metric reasoning on point clouds.
@@ -47,14 +49,17 @@ exp:
     - when: 2025.04 – present
       title: M.S., Graduate School of Information Science and Technology (IST)
       org: The University of Tokyo
+      logo: /images/orgs/utokyo.png
       detail: "[Nakayama Lab](lab), advised by Prof. Hideki Nakayama. Multimodal learning, mixture-of-experts, computer vision."
     - when: 2024.10 – 2025.03
       title: Research Student
       org: Kyushu University
+      logo: /images/orgs/kyushu.png
       detail: "[Laboratory of Intelligent Systems (LIS)](lis), Department of Informatics. Theme: robust and adaptive AI."
     - when: – 2024.07
       title: Undergraduate
       org: Beijing University of Technology
+      logo: /images/orgs/bjut.svg
       detail: Faculty of Information Technology.
 publications:
   vise:
