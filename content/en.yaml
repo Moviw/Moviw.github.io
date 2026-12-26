@@ -11,7 +11,7 @@ nav:
 home:
   name: Zimo Xu
   nickname: a.k.a. Movi
-  role: M.S. student @ The University of Tokyo
+  role: M.S. student @ UTokyo
   bio:
     - I'm a second-year master's student in the Graduate School of Information Science and Technology (IST) at The University of Tokyo, advised by Prof. Hideki Nakayama at the [Nakayama Lab](lab).
     - "My research is on multimodal and mixture-of-experts (MoE) models: building models that understand images, 3D scenes and language together, and scaling them efficiently with sparse experts. I am also interested in reinforcement learning and agent systems."
@@ -24,15 +24,19 @@ home:
     - Reinforcement learning
     - Agent systems
   newsTitle: News
+  # 最新的写在最上面：经历、论文、开源都可以放
+  # 论文上 arXiv 的固定写法：Released the XXX preprint on [arXiv](论文链接).
   news:
+    - date: "2026.12"
+      text: Released the ARMA preprint on [arXiv](https://arxiv.org/abs/2612.26381).
+    - date: "2026.11"
+      text: Released the CapLite preprint on [arXiv](https://arxiv.org/abs/2611.17115).
     - date: "2026.08"
       text: Joined [Yodo Labs](yodo) as a Research Scientist Intern.
     - date: "2025.04"
       text: Started my M.S. at The University of Tokyo, [Nakayama Lab](lab).
     - date: "2024.10"
       text: Joined the [Laboratory of Intelligent Systems](lis) at Kyushu University as a research student.
-    - date: "2024.07"
-      text: Graduated from the Faculty of Information Technology, Beijing University of Technology.
 exp:
   # logo：public/images/orgs/ 下的方形图标，可选
   workTitle: Career
@@ -56,7 +60,7 @@ exp:
       org: Kyushu University
       logo: /images/orgs/kyushu.png
       detail: "[Laboratory of Intelligent Systems (LIS)](lis), Department of Informatics. Theme: robust and adaptive AI."
-    - when: – 2024.07
+    - when: 2020.09 – 2024.07
       title: Undergraduate
       org: Beijing University of Technology
       logo: /images/orgs/bjut.svg
