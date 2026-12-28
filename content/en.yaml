@@ -28,6 +28,8 @@ home:
   # 论文上 arXiv 的固定写法：Released the XXX preprint on [arXiv](论文链接).
   news:
     - date: "2026.12"
+      text: Released the CapLite code on [GitHub](https://github.com/Moviw/CapLite).
+    - date: "2026.12"
       text: Released the ARMA preprint on [arXiv](https://arxiv.org/abs/2612.26381).
     - date: "2026.11"
       text: Released the CapLite preprint on [arXiv](https://arxiv.org/abs/2611.17115).

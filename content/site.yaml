@@ -51,7 +51,7 @@ publications:
     authors: Zimo Xu, Wenzhuo Liu, Hideki Nakayama
     links:
       Paper: https://arxiv.org/abs/2611.17115
-      # Code: https://github.com/Moviw/CapLite   # 仓库公开后删掉行首的 #
+      Code: https://github.com/Moviw/CapLite
       Project: /Caplite-project-homepage/
 
   - id: arma
