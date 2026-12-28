@@ -14,6 +14,10 @@ const title = ui.nav.publications;
       publications.map((p) => {
         const copy = ui.publications?.[p.id];
         const figure = p.figure;
+        // Figure opens the project page, else the paper; with neither it is not a link.
+        const figureHref = p.links?.Project ?? p.links?.Paper;
+        const Frame = figureHref ? "a" : "div";
+        const link = figureHref ? { href: figureHref, target: "_blank", rel: "noopener" } : {};
 
         return (
           <li
@@ -30,11 +34,12 @@ const title = ui.nav.publications;
             {p.links && <PublicationLinks links={p.links} />}
             {figure && (
               <figure class="mt-5">
-                <a
-                  href={figure.src}
-                  target="_blank"
-                  rel="noopener"
-                  class="block overflow-hidden rounded-lg border border-[var(--line)] bg-white p-3 transition-colors hover:border-[var(--accent)]"
+                <Frame
+                  {...link}
+                  class:list={[
+                    "block overflow-hidden rounded-lg border border-[var(--line)] bg-white p-3",
+                    figureHref && "transition-colors hover:border-[var(--accent)]",
+                  ]}
                 >
                   <img
                     src={figure.src}
@@ -45,7 +50,7 @@ const title = ui.nav.publications;
                     decoding="async"
                     class="block h-auto w-full"
                   />
-                </a>
+                </Frame>
               </figure>
             )}
           </li>
